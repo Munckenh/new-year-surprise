@@ -1,0 +1,1 @@
+showStartModal(animationTimeline);
