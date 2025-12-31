@@ -22,10 +22,18 @@ body {
 }
 
 .container > div {
-  left: 0;
   position: absolute;
+  top: 0;
+  left: 0;
   right: 0;
-  top: 20vh;
+  bottom: 0;
+  width: 100%;
+  height: fit-content;
+  margin: auto;
+}
+
+.container > .intro-container {
+  bottom: 20vh;
 }
 
 .intro-container {
@@ -41,11 +49,16 @@ body {
   font-size: 3rem;
 }
 
+.story-container {
+  display: grid;
+  place-items: center;
+}
+
 .story-container p {
   font-size: 2rem;
-  left: 0;
-  position: absolute;
-  right: 0;
+  grid-area: 1 / 1;
+  margin: 0;
+  position: relative;
 }
 
 .story-line-3 strong {
@@ -67,8 +80,6 @@ body {
 }
 
 .profile-container {
-  position: relative;
-  top: -5vh;
   z-index: 1;
 }
 
@@ -76,13 +87,11 @@ body {
   display: inline-block;
   height: 450px;
   max-width: 100%;
-  /* height: auto; */
 }
 
 .profile-container .hat {
   left: 41.5%;
   position: absolute;
-  /* transform: scale(0.1); */
   top: -35%;
   width: 80px;
 }
@@ -104,11 +113,15 @@ body {
   left: 30%;
 }
 
-.balloons-container, .decorations-container {
+.container .balloons-container, .container .decorations-container {
   height: 100vh;
   position: fixed;
   top: 0;
+  left: 0;
   width: 100vw;
+  bottom: auto;
+  right: auto;
+  margin: 0;
 }
 
 .decorations-container svg {
