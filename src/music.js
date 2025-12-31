@@ -8,7 +8,18 @@ const showStartModal = (onStart) => {
             confirmButtonColor: '#3085d6',
             confirmButtonText: 'Start',
             allowOutsideClick: false,
-            allowEscapeKey: false
+            allowEscapeKey: false,
+            didOpen: () => {
+                const audio = document.querySelector('.song');
+                if (audio.readyState < 4) {
+                    Swal.update({ confirmButtonText: 'Loading music...' });
+                    Swal.showLoading();
+                    audio.addEventListener('canplaythrough', () => {
+                        Swal.update({ confirmButtonText: 'Start' });
+                        Swal.hideLoading();
+                    }, { once: true });
+                }
+            }
         }).then((result) => {
             if (result.isConfirmed) {
                 document.querySelector('.song').play();
