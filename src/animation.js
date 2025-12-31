@@ -72,9 +72,9 @@ const animationTimeline = () => {
         backgroundColor: "rgb(21, 161, 237)",
         color: "#fff",
     }, "+=1.0")
-    .to(".story-line-3", 0.7, ideaTextTransLeave, "+=1.5")
+    .to(".story-line-3", 0.7, ideaTextTransLeave, "+=2.5")
     .from(".story-line-4", 0.7, ideaTextTrans)
-    .to(".story-line-4", 0.7, ideaTextTransLeave, "+=1.5")
+    .to(".story-line-4", 0.7, ideaTextTransLeave, "+=2.5")
     .from(
         ".story-line-5",
         0.7, {
