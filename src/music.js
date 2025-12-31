@@ -11,10 +11,10 @@ const showStartModal = (onStart) => {
             allowEscapeKey: false,
             didOpen: () => {
                 const audio = document.querySelector('.song');
-                if (audio.readyState < 4) {
+                if (audio.readyState < 3) {
                     Swal.update({ confirmButtonText: 'Loading music...' });
                     Swal.showLoading();
-                    audio.addEventListener('canplaythrough', () => {
+                    audio.addEventListener('canplay', () => {
                         Swal.update({ confirmButtonText: 'Start' });
                         Swal.hideLoading();
                     }, { once: true });
